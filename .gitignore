@@ -1,0 +1,14 @@
+# OS / Python
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# OneDrive sync conflict artifacts
+*-Desktop-*
+
+# Ephemeral / local refresh caches
+data_monthly_refresh/
+/tmp/

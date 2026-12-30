@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "country": "RO",
+  "description": "Schema ierarhica contabila, corespondenta CAEN Rev.2 <-> Rev.3 (NACE Rev.2.1), catalog surse cu decalaje si matrice tehnica Input-Output (naio_10_cp1700) pentru prognoza sectoriala 12-24 luni in Romania.",
+  "forecast_horizon": {
+    "monthly_steps": 24,
+    "quarterly_steps": 8,
+    "regimes": {
+      "nowcast_near_term": { "months": [0, 3], "quarters": [0, 1] },
+      "short_term_cyclical": { "months": [4, 12], "quarters": [2, 4] },
+      "short_to_medium_transition": { "months": [13, 24], "quarters": [5, 8] }
+    }
+  },
+  "hierarchy": {
+    "all_nodes": [
+      "VAB_TOTAL",
+      "IND",
+      "SRV_TOT",
+      "B1_AGR",
+      "B2_IND_C",
+      "B3_IND_BDE",
+      "B4_CON",
+      "B5_LOG",
+      "B6_ITC",
+      "B7_SRV_COM_HORECA",
+      "B8_SRV_FIN_B2B_PUB"
+    ],
+    "bottom_nodes": [
+      "B1_AGR",
+      "B2_IND_C",
+      "B3_IND_BDE",
+      "B4_CON",
+      "B5_LOG",
+      "B6_ITC",
+      "B7_SRV_COM_HORECA",
+      "B8_SRV_FIN_B2B_PUB"
+    ],
+    "target_6_sectors_mapping": {
+      "Industrie": "IND",
+      "Servicii": "SRV_TOT",
+      "IT": "B6_ITC",
+      "Logistica": "B5_LOG",
+      "Constructii": "B4_CON",
+      "Agricultura": "B1_AGR"
+    },
+    "summing_matrix_S": [
+      [1, 1, 1, 1, 1, 1, 1, 1],
+      [0, 1, 1, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0],
+      [0, 1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 1, 0, 0, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 0, 0],
+      [0, 0, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 0, 0, 1, 0, 0],
+      [0, 0, 0, 0, 0, 0, 1, 0],
+      [0, 0, 0, 0, 0, 0, 0, 1]
+    ]
+  },
+  "nodes_metadata": {
+    "B1_AGR": {
+      "label_ro": "Agricultura, silvicultura si pescuit",
+      "caen_rev2": "A (01-03)",
+      "caen_rev3_nace_2_1": "A (01-03)",
+      "approx_gva_share_pct": 4.0,
+      "primary_ins_tempo": ["CON106", "AGR101A", "AGR103A"],
+      "primary_eurostat": ["namq_10_a10"],
+      "alt_sources": ["Copernicus ERA5 SPEI-3/6", "Sentinel-2/MODIS NDVI", "JRC MARS Bulletin", "MATIF"],
+      "structural_breaks": ["2024Q3_drought", "2025Q1_tax_incentive_removal"],
+      "champion_models": { "1_9m": "Monotone-GBDT / GAM Fenologic", "10_24m": "Stochastic Trend + Monte Carlo Climatology" }
+    },
+    "B2_IND_C": {
+      "label_ro": "Industria prelucratoare",
+      "caen_rev2": "C (10-33)",
+      "caen_rev3_nace_2_1": "C (10-33)",
+      "approx_gva_share_pct": 18.5,
+      "primary_ins_tempo": ["CON106", "IND104N/O/P", "IND101H/I/J", "IND102"],
+      "primary_eurostat": ["namq_10_a10", "sts_inpr_m", "sts_inno_m"],
+      "alt_sources": ["BCR Romania Mfg PMI", "Ifo Germany", "Transelectrica load", "OPCOM PZU"],
+      "structural_breaks": ["2020Q2_covid", "2022Q2_energy_shock", "2025Q1_food_tax_removal"],
+      "champion_models": { "1_3m": "RA-DFM + sg-LASSO-MIDAS", "4_12m": "MF-BVAR-SV + FA-GBDT", "13_24m": "MF-BVAR-SV + VECM" }
+    },
+    "B3_IND_BDE": {
+      "label_ro": "Industrie extractiva, energie, gaze, apa si deseuri",
+      "caen_rev2": "B+D+E (05-09, 35-39)",
+      "caen_rev3_nace_2_1": "B+D+E (05-09, 35-39)",
+      "approx_gva_share_pct": 4.0,
+      "primary_ins_tempo": ["CON106", "IND104N/O/P"],
+      "primary_eurostat": ["namq_10_a10", "sts_inpr_m"],
+      "alt_sources": ["Transelectrica hydro/wind/solar", "OPCOM PZU", "TTF Gas"],
+      "structural_breaks": ["2022Q2_energy_shock", "2022Q3_hydro_drought"],
+      "champion_models": { "1_3m": "U-MIDAS", "4_12m": "MF-BVAR-SV", "13_24m": "IO-Network VAR" }
+    },
+    "B4_CON": {
+      "label_ro": "Constructii (Rezidential, Nerezidential, Ingineresti)",
+      "caen_rev2": "F (41-43)",
+      "caen_rev3_nace_2_1": "F (41-43)",
+      "approx_gva_share_pct": 7.5,
+      "primary_ins_tempo": ["CON106", "CNS105I/J/K", "LOC108D/E", "FOM106G"],
+      "primary_eurostat": ["namq_10_a10", "sts_copr_m", "sts_cobp_m"],
+      "alt_sources": ["MF Budget CapEx/PNRR", "BNR Mortgages & IRCC", "ANCPI", "DG ECFIN ESI Construction"],
+      "structural_breaks": ["2025Q1_tax_incentive_removal", "2026Q3_PNRR_deadline"],
+      "champion_models": { "1_3m": "U-MIDAS + RA-DFM", "4_12m": "Bottom-up 3-seg + FA-GBDT", "13_24m": "Conditional PNRR/CFM + BVAR" }
+    },
+    "B5_LOG": {
+      "label_ro": "Logistica: Transport si depozitare",
+      "caen_rev2": "H (49-53)",
+      "caen_rev3_nace_2_1": "H (49-53) — clarificari expedieri div. 52",
+      "approx_gva_share_pct": 7.0,
+      "primary_ins_tempo": ["CON106", "PSC108G/H/I", "TRN135A", "TRN137A/B"],
+      "primary_eurostat": ["namq_10_a10", "namq_10_a64", "sts_setu_m"],
+      "alt_sources": ["BNR BoP Road Transport Exports", "Port of Constanta", "CNAIR highways", "Diesel/Brent"],
+      "structural_breaks": ["2022Q2_grain_transit", "2025Q1_Schengen_land_entry"],
+      "champion_models": { "1_3m": "RA-DFM + sg-LASSO-MIDAS", "4_12m": "IO-Network VAR + FA-GBDT", "13_24m": "IO-Network VAR + MF-BVAR" }
+    },
+    "B6_ITC": {
+      "label_ro": "IT & Comunicatii (cu satelit IT pur div. 62-63)",
+      "caen_rev2": "J (58-63)",
+      "caen_rev3_nace_2_1": "K (61-63: Telecom & IT pur) + J (58-60: Media/Editare)",
+      "approx_gva_share_pct": 7.0,
+      "primary_ins_tempo": ["CON106", "PSC108G/H/I", "FOM105I", "FOM106G"],
+      "primary_eurostat": ["namq_10_a10", "namq_10_a64 (J62_J63)", "sts_setu_m"],
+      "alt_sources": ["BNR BoP IT&C Exports", "US BEA Software CapEx", "EZ Services PMI", "NASDAQ-100 CapEx"],
+      "structural_breaks": ["2023Q4_tax_cap_10k", "2025Q1_tax_incentive_removal_and_NACE21_split"],
+      "champion_models": { "1_3m": "sg-LASSO-MIDAS", "4_12m": "MF-BVAR (Tech block) + FA-GBDT", "13_24m": "MF-BVAR (mature trend) + TFT" }
+    },
+    "B7_SRV_COM_HORECA": {
+      "label_ro": "Comert cu ridicata/amanuntul si HoReCa",
+      "caen_rev2": "G+I (45-47, 55-56)",
+      "caen_rev3_nace_2_1": "G+I (46-47, 55-56)",
+      "approx_gva_share_pct": 18.0,
+      "primary_ins_tempo": ["CON106", "COM101B", "COM102B", "FOM105I", "FOM106G", "IPC"],
+      "primary_eurostat": ["namq_10_a10", "sts_trtu_m"],
+      "alt_sources": ["DG ECFIN Retail & Consumer Confidence", "BNR Consumer Credit", "MF Social Transfers"],
+      "structural_breaks": ["2020Q2_covid_lockdown", "2025_fiscal_consolidation_VAT"],
+      "champion_models": { "1_3m": "RA-DFM + U-MIDAS", "4_12m": "MF-BVAR-SV + FA-GBDT", "13_24m": "ARDL-ECM (real wage bill)" }
+    },
+    "B8_SRV_FIN_B2B_PUB": {
+      "label_ro": "Financiar, imobiliar, B2B, administratie, educatie, sanatate si alte servicii",
+      "caen_rev2": "K-U (64-99)",
+      "caen_rev3_nace_2_1": "L-V (64-99) — atentie: L=Financiar, M=Imobiliar, N=B2B",
+      "approx_gva_share_pct": 34.0,
+      "primary_ins_tempo": ["CON106", "PSC108G/H/I", "FOM105I", "FOM106G"],
+      "primary_eurostat": ["namq_10_a10"],
+      "alt_sources": ["MF Budget Personnel Spending", "BNR Credit & Rates", "DG ECFIN Services ESI"],
+      "structural_breaks": ["2025_fiscal_consolidation_wage_freeze"],
+      "champion_models": { "1_3m": "RA-DFM", "4_12m": "MF-BVAR-SV", "13_24m": "ARDL-ECM + MinT" }
+    }
+  },
+  "data_release_lags_days": {
+    "BCR_RO_PMI": 1,
+    "DG_ECFIN_ESI": -2,
+    "INS_IPC": 12,
+    "BNR_CREDIT": 25,
+    "MF_BUDGET": 28,
+    "INS_LOC108": 30,
+    "INS_COM102B": 35,
+    "INS_IND104_IND102": 43,
+    "INS_FOM105_FOM106": 42,
+    "BNR_BOP_ITC_TRN": 44,
+    "INS_CNS105_PSC108": 45,
+    "INS_CON106_SEMNAL": 45,
+    "INS_CON106_P1": 65,
+    "INS_CON106_P2": 95,
+    "JRC_MARS_AGRI": 15
+  },
+  "leontief_technical_matrix_A": {
+    "comment": "Matricea coeficientilor tehnici calibrata (a_ij = input furnizat de sectorul i catre j / productia lui j), ordonata dupa bottom_nodes [B1..B8], sursa structurala: Eurostat naio_10_cp1700 Romania.",
+    "order": ["B1_AGR", "B2_IND_C", "B3_IND_BDE", "B4_CON", "B5_LOG", "B6_ITC", "B7_SRV_COM_HORECA", "B8_SRV_FIN_B2B_PUB"],
+    "matrix": [
+      [0.14, 0.06, 0.00, 0.00, 0.00, 0.00, 0.01, 0.00],
+      [0.16, 0.24, 0.08, 0.22, 0.12, 0.03, 0.06, 0.04],
+      [0.05, 0.09, 0.20, 0.05, 0.09, 0.03, 0.04, 0.03],
+      [0.01, 0.01, 0.03, 0.14, 0.02, 0.01, 0.02, 0.03],
+      [0.04, 0.06, 0.04, 0.05, 0.14, 0.02, 0.09, 0.03],
+      [0.01, 0.02, 0.02, 0.01, 0.03, 0.16, 0.03, 0.05],
+      [0.05, 0.05, 0.03, 0.04, 0.05, 0.02, 0.07, 0.03],
+      [0.03, 0.04, 0.05, 0.05, 0.06, 0.07, 0.08, 0.12]
+    ]
+  }
+}
